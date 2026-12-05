@@ -32,7 +32,6 @@ def collect(cfg: dict) -> dict[str, list[Item]]:
     return out
 
 
-# TODO: optional LLM step here — summarize/rank items per section before rendering.
 
 
 def render(digest: dict[str, list[Item]]) -> str:
