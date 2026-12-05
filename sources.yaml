@@ -1,0 +1,21 @@
+# Each section becomes a heading in the email. Add sources freely.
+# type: rss (any RSS/Atom feed, incl. arXiv API) | hf_papers | x | alphaxiv
+lookback_hours: 24          # default; override per source
+max_items_per_source: 8
+
+sections:
+  AI:
+    - { type: rss, name: The Verge AI, url: "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml" }
+    - { type: rss, name: Hacker News, url: "https://hnrss.org/frontpage?points=200" }
+
+  Diffusion Research:
+    - { type: rss, name: arXiv diffusion (cs.CV/cs.LG), url: "http://export.arxiv.org/api/query?search_query=abs:diffusion+AND+(cat:cs.CV+OR+cat:cs.LG)&sortBy=submittedDate&max_results=20", lookback_hours: 72 }
+    - { type: hf_papers, name: HF Daily Papers, lookback_hours: 72 }
+    - { type: alphaxiv, name: alphaXiv trending }   # TODO: stub
+
+  X:
+    - { type: x, name: X, handles: [karpathy, sama] }  # needs RSSHUB_URL in env
+
+  Harvard:
+    - { type: rss, name: Harvard Crimson, url: "https://www.thecrimson.com/feeds/section/news/" }
+    - { type: rss, name: Harvard Gazette, url: "https://news.harvard.edu/gazette/feed/" }
