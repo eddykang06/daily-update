@@ -1,22 +1,14 @@
-"""Fetchers. Each takes a source dict from sources.yaml and returns a list of Items.
-To add a source type: write a function and register it in FETCHERS."""
-from dataclasses import dataclass
 from datetime import datetime, timezone
 from time import mktime
 
 import feedparser
 
-
-@dataclass
-class Item:
-    title: str
-    url: str
-    source: str
-    published: datetime | None = None
-    summary: str = ""
+from . import Item, register
 
 
-def rss(src: dict) -> list[Item]:
+@register("rss")
+def fetch(src: dict) -> list[Item]:
+    """Any RSS/Atom feed. Config: { type: rss, name, url }"""
     feed = feedparser.parse(src["url"], agent="daily-update/0.1")
     items = []
     for e in feed.entries:
@@ -29,6 +21,3 @@ def rss(src: dict) -> list[Item]:
             summary=e.get("summary", ""),
         ))
     return items
-
-
-FETCHERS = {"rss": rss}

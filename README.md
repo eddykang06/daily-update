@@ -22,5 +22,10 @@ For the scheduled run, add the `.env` values as repo secrets (Settings → Secre
 
 ## Adding sources
 
-- Anything with an RSS/Atom feed: add an entry with `type: rss` to `sources.yaml`.
-- Anything else: add a function to `digest/sources.py` that returns `list[Item]`, register it in `FETCHERS`, and reference it by `type` in `sources.yaml`.
+Sources are grouped into sections in `sources.yaml`. Each entry has a `type`, a `name`, and whatever keys that type needs.
+
+- **Has an RSS/Atom feed?** Add a `type: rss` entry. No code needed.
+- **Anything else (APIs, scrapers, social accounts):** copy `digest/sources/_template.py` to `digest/sources/<name>.py`, implement `fetch()` to return `list[Item]`, and use `type: <name>` in `sources.yaml`. New modules are loaded automatically.
+- **Needs credentials?** Read them from env vars, add them to `.env.example`, and pass them in the workflow's `env:` block.
+
+A source that fails is logged and skipped, so one broken source won't stop the email.

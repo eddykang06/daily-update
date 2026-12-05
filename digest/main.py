@@ -32,8 +32,6 @@ def collect(cfg: dict) -> dict[str, list[Item]]:
     return out
 
 
-
-
 def render(digest: dict[str, list[Item]]) -> str:
     parts = ["<div style='font-family:sans-serif;max-width:680px'>"]
     for section, items in digest.items():
